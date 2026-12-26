@@ -61,7 +61,13 @@ function Projects() {
     <div className="projects">
       {items.map((p) => (
         <article className="project" key={p._id}>
-          {p.image && <img src={p.image} alt={`Screenshot of ${p.title}`} loading="lazy" />}
+          {p.image && (
+  <img
+    src={`https://anw-r-portfolio.onrender.com${p.image}`}
+    alt={`Screenshot of ${p.title}`}
+    loading="lazy"
+  />
+)}
           <div className="project-body">
             {p.status && <p className="meta">{p.status}</p>}
             <h3>{p.title}</h3>
