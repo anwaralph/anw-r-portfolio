@@ -38,7 +38,13 @@ function Certificates() {
         <li key={c._id}>
           <strong>{c.name}</strong>
           <span>{c.issuer}</span>
-          <a href={c.file} target="_blank" rel="noreferrer">View certificate</a>
+      <a
+  href={`https://anw-r-portfolio.onrender.com${c.file}`}
+  target="_blank"
+  rel="noreferrer"
+>
+  View certificate
+</a>
         </li>
       ))}
     </ul>
