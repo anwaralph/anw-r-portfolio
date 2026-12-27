@@ -16,6 +16,8 @@ for (const key of ['MONGO_URI', 'JWT_SECRET', 'ADMIN_EMAIL', 'ADMIN_PASSWORD']) 
 }
 
 const app = express();
+app.set('trust proxy', 1);
+
 app.use(cors({ origin: process.env.CLIENT_URL || true }));
 app.use(express.json());
 
