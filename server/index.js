@@ -19,11 +19,13 @@ const app = express();
 app.use(cors({ origin: process.env.CLIENT_URL || true }));
 app.use(express.json());
 
-fs.mkdirSync('uploads', { recursive: true });
-app.use('/uploads', express.static('uploads'));
+const uploadDir = path.join(__dirname, 'uploads');
+
+fs.mkdirSync(uploadDir, { recursive: true });
+app.use('/uploads', express.static(uploadDir));
 
 const storage = multer.diskStorage({
-  destination: 'uploads',
+  destination: uploadDir,
   filename: (req, file, cb) => cb(null, Date.now() + path.extname(file.originalname)),
 });
 
